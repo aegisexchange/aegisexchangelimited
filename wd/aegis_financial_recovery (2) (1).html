@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aegis Financial Recovery | Premium Asset Reclamation</title>
+    
+    <!-- Chosen Palette: Midnight Navy, Champagne Gold, and Crisp White -->
+    <!-- Application Structure Plan: The SPA follows a chronological, trust-building flow. It begins with brand authority (Hero, Approach, Track Record), offers immediate utility (AI Analyzer), captures leads (Query Form), and finally provides a highly secure, interactive post-submission experience (Client Portal). This linear but tabbed approach allows prospects to learn, while existing clients can jump straight to the portal to track their case via an Amazon-style progress dashboard. -->
+    <!-- Visualization & Content Choices: 
+         - Recovery Chart -> Goal: Prove Track Record -> Viz: Chart.js Bar Chart -> Justification: Shows consistent growth in success rates clearly and professionally.
+         - Fee Calculator -> Goal: Transparency -> Viz: Interactive Slider -> Justification: Lets users see exact costs instantly, building trust.
+         - AI Analyzer -> Goal: Immediate Value/Trust -> Viz: Text Input & Markdown Output -> Justification: Proves technical competence by analyzing their specific scam message.
+         - Upload Animation -> Goal: Authenticity/Security -> Viz: Canvas Particle Animation -> Justification: Simulates secure data encryption/transmission without using SVGs.
+         - Case Dashboard -> Goal: Client Reassurance -> Viz: CSS/HTML Timeline & Data Grid -> Justification: The 'Amazon-style' tracker visually breaks down complex recovery phases and fee structures into digestible, active steps. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#111827',
+                            900: '#0B1121',
+                            950: '#050811'
+                        },
+                        gold: {
+                            300: '#E6D3A3',
+                            400: '#D4AF37',
+                            500: '#C5A059',
+                            600: '#9E7F40'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #FAFAFA; }
+        h1, h2, h3, h4, .font-serif { font-family: 'Playfair Display', serif; }
+        
+        /* Premium Gradients & Effects */
+        .text-gradient-gold {
+            background: linear-gradient(to right, #E6D3A3, #C5A059, #9E7F40);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .bg-gradient-navy { background: linear-gradient(135deg, #0B1121 0%, #111827 100%); }
+        .border-gold-glow { box-shadow: 0 0 15px rgba(197, 160, 89, 0.2); border-color: #C5A059; }
+
+        /* Chart Containers */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 40vh;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) { .chart-container { height: 400px; } }
+
+        /* Custom Inputs */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none;
+            width: 24px; height: 24px; border-radius: 50%;
+            background: #C5A059; cursor: pointer;
+            border: 4px solid #fff; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        .form-input {
+            background-color: #f8fafc; border: 1px solid #e2e8f0; transition: all 0.3s ease;
+        }
+        .form-input:focus { outline: none; border-color: #C5A059; box-shadow: 0 0 0 1px #C5A059; background-color: #fff; }
+
+        /* Markdown formatting for AI */
+        .ai-content strong { font-weight: 600; color: #0B1121; }
+        .ai-content ul { list-style-type: none; padding-left: 0; margin-top: 0.5rem; margin-bottom: 0.5rem; }
+        .ai-content ul li::before { content: "•"; color: #C5A059; font-weight: bold; display: inline-block; width: 1em; margin-left: -1em; }
+        .ai-content ul li { padding-left: 1em; margin-bottom: 0.5rem; }
+        .ai-content p { margin-bottom: 0.75rem; }
+
+        /* Animations */
+        .loading-dots::after {
+            content: '.'; animation: dots 1.5s steps(5, end) infinite;
+        }
+        @keyframes dots {
+            0%, 20% { color: rgba(0,0,0,0); text-shadow: .25em 0 0 rgba(0,0,0,0), .5em 0 0 rgba(0,0,0,0); }
+            40% { color: inherit; text-shadow: .25em 0 0 rgba(0,0,0,0), .5em 0 0 rgba(0,0,0,0); }
+            60% { text-shadow: .25em 0 0 inherit, .5em 0 0 rgba(0,0,0,0); }
+            80%, 100% { text-shadow: .25em 0 0 inherit, .5em 0 0 inherit; }
+        }
+        
+        .fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* File Upload Styling */
+        .file-upload-zone {
+            border: 2px dashed #cbd5e1; transition: all 0.3s; cursor: pointer;
+        }
+        .file-upload-zone:hover, .file-upload-zone.dragover {
+            border-color: #C5A059; background-color: #faf9f6;
+        }
+        
+        /* Timeline specific */
+        .timeline-line {
+            position: absolute; top: 24px; left: 50px; right: 50px; height: 2px; background-color: #e2e8f0; z-index: 0;
+        }
+        .timeline-line-fill {
+            position: absolute; top: 0; left: 0; height: 100%; background-color: #C5A059; transition: width 1s ease;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-gold-300 selection:text-navy-950">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 bg-gradient-navy text-gold-400 rounded-sm flex items-center justify-center font-serif font-bold text-2xl border border-gold-500/30 shadow-md">&#119964;</div>
+                    <span class="font-serif font-bold text-2xl text-navy-900 tracking-tight">Aegis <span class="text-gold-500 font-normal italic">Recovery</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#approach" class="text-slate-600 hover:text-navy-900 font-medium transition-colors text-sm uppercase tracking-wide">Our Approach</a>
+                    <a href="#track-record" class="text-slate-600 hover:text-navy-900 font-medium transition-colors text-sm uppercase tracking-wide">Track Record</a>
+                    <a href="#ai-analyzer" class="text-gold-600 hover:text-gold-500 font-medium transition-colors text-sm uppercase tracking-wide flex items-center gap-1"><span class="text-lg">&#10022;</span> AI Analyzer</a>
+                    <div class="h-6 w-px bg-slate-300"></div>
+                    <button onclick="showSection('portalSection')" class="text-navy-900 font-bold hover:text-gold-500 transition-colors text-sm uppercase tracking-wide flex items-center gap-2">
+                        <span class="text-lg">&#128274;</span> Client Portal
+                    </button>
+                    <a href="#query" class="px-6 py-2.5 bg-gradient-navy text-white rounded-sm font-medium hover:shadow-lg hover:shadow-navy-900/20 transition-all text-sm uppercase tracking-wider border border-navy-800">Raise Query</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Wrapper (Hides when portal is open) -->
+    <div id="mainContent">
+        <!-- Hero Section -->
+        <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-gradient-navy overflow-hidden">
+            <div class="absolute inset-0 opacity-5" style="background-image: linear-gradient(#C5A059 1px, transparent 1px), linear-gradient(90deg, #C5A059 1px, transparent 1px); background-size: 40px 40px;"></div>
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-full bg-gold-500/5 blur-[120px] rounded-full pointer-events-none"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                <span class="inline-block py-1.5 px-4 rounded-full bg-navy-800/80 border border-gold-500/30 text-gold-400 text-xs font-bold tracking-widest mb-8 uppercase backdrop-blur-sm shadow-lg">Restoring Wealth. Rebuilding Trust.</span>
+                <h1 class="text-4xl md:text-6xl lg:text-7xl text-white mb-6 leading-tight max-w-5xl mx-auto">
+                    The Authority in <br />
+                    <span class="text-gradient-gold italic">Complex Asset Reclamation</span>
+                </h1>
+                <p class="mt-6 text-lg md:text-xl text-slate-300 max-w-3xl mx-auto font-light leading-relaxed mb-12">
+                    Victims of financial fraud require sophisticated intervention, not upfront fees. Aegis employs advanced blockchain forensics and legal leverage to recover capital from Forex, Crypto, and Equity diversions.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-5">
+                    <a href="#query" class="px-8 py-4 bg-gold-500 text-navy-950 rounded-sm font-bold text-sm tracking-widest uppercase hover:bg-gold-400 transition-all shadow-[0_0_20px_rgba(197,160,89,0.3)]">Initiate Case Review</a>
+                    <a href="#approach" class="px-8 py-4 bg-transparent text-white border border-slate-600 rounded-sm font-bold text-sm tracking-widest uppercase hover:bg-white/5 transition-all">Review Fee Structure</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Approach & Fee Section -->
+        <section id="approach" class="py-24 bg-white relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl md:text-4xl text-navy-900 mb-6">Aligned Interests. Transparent Costs.</h2>
+                    <p class="text-lg text-slate-600 leading-relaxed">
+                        Ethical recovery means sharing the risk. We operate on a strict <strong class="text-navy-900 font-semibold">10% success-based model</strong>. You pay a nominal 0.5% retainer only upon case approval, with the remainder structured into milestones actively tied to recovery stages. We protect your profits; our fee applies solely to initial capital.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 rounded-lg p-8 md:p-12 border border-slate-200 shadow-xl max-w-4xl mx-auto relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gold-500/10 rounded-bl-full pointer-events-none"></div>
+                    <h3 class="text-2xl font-serif text-navy-900 mb-8 text-center">Simulate Your Recovery Profile</h3>
+                    
+                    <div class="mb-12">
+                        <div class="flex justify-between text-sm font-bold text-slate-500 mb-4 uppercase tracking-widest">
+                            <span>Lost Capital (USD)</span>
+                            <span id="sliderValueDisplay" class="text-2xl text-navy-900 font-serif normal-case tracking-normal">$100,000</span>
+                        </div>
+                        <input type="range" min="10000" max="1000000" step="10000" value="100000" class="w-full h-1.5 bg-slate-300 rounded-lg appearance-none cursor-pointer" id="investmentSlider">
+                        <div class="flex justify-between text-xs text-slate-400 mt-3 font-medium">
+                            <span>$10k</span>
+                            <span>$1M+</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-md border border-slate-200 shadow-sm text-center">
+                            <div class="text-xs text-slate-500 uppercase tracking-widest font-bold mb-2">Total Aegis Fee (10%)</div>
+                            <div id="feeDisplay" class="text-2xl font-serif text-navy-900">$10,000</div>
+                            <div class="text-[10px] text-slate-400 mt-2 leading-tight">Broken into milestones<br/>post-approval</div>
+                        </div>
+                        <div class="bg-gradient-navy p-6 rounded-md shadow-lg text-center border border-navy-800 md:col-span-2 relative overflow-hidden">
+                            <div class="absolute -right-4 -top-8 text-gold-500/10 text-9xl font-serif italic">&#119964;</div>
+                            <div class="text-xs text-gold-400 uppercase tracking-widest font-bold mb-2 relative z-10">Capital Returned to You</div>
+                            <div id="returnDisplay" class="text-4xl font-serif text-white relative z-10">$90,000</div>
+                            <div class="text-xs text-slate-300 mt-2 relative z-10 flex items-center justify-center gap-1">
+                                <span class="text-gold-400">&#10003;</span> Plus 100% of generated market profits
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Track Record -->
+        <section id="track-record" class="py-24 bg-navy-950 text-white relative border-y border-navy-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
+                    <div class="lg:col-span-1">
+                        <span class="text-gold-500 text-xs font-bold tracking-widest uppercase mb-2 block">Proven Expertise</span>
+                        <h2 class="text-3xl md:text-4xl mb-6 font-serif">Data-Driven Reclamation</h2>
+                        <p class="text-slate-400 mb-8 text-lg leading-relaxed font-light">
+                            Hope is not a strategy. Over the past five years, our intelligence division has refined a methodology yielding an industry-leading <strong class="text-gold-400 font-semibold">87.65% recovery rate</strong> for qualified cases.
+                        </p>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-8 h-8 border border-gold-500/50 rounded flex items-center justify-center text-gold-400 text-sm mr-4 mt-1">&#10003;</div>
+                                <div>
+                                    <h4 class="text-lg font-serif">Blockchain Forensics</h4>
+                                    <p class="text-slate-500 text-sm mt-1">De-anonymizing illicit crypto transfers across ledgers.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-8 h-8 border border-gold-500/50 rounded flex items-center justify-center text-gold-400 text-sm mr-4 mt-1">&#10003;</div>
+                                <div>
+                                    <h4 class="text-lg font-serif">Corporate Unmasking</h4>
+                                    <p class="text-slate-500 text-sm mt-1">Piercing the veil of unregulated offshore brokerages.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2 bg-navy-900 rounded-lg p-6 border border-navy-800 shadow-2xl">
+                        <div class="chart-container">
+                            <canvas id="recoveryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Fraud Message Analyzer -->
+        <section id="ai-analyzer" class="py-24 bg-[#FAFAFA] border-b border-slate-200">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <div class="inline-flex items-center justify-center space-x-2 bg-white border border-gold-300 text-navy-900 px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase mb-6 shadow-sm">
+                        <span class="text-gold-500 text-lg leading-none">&#10022;</span>
+                        <span>Intelligence Engine</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl text-navy-900 mb-4">Validate Suspicious Communications</h2>
+                    <p class="text-lg text-slate-600 font-light">
+                        Fraudsters engineer artificial urgency and hidden fees ("taxes"). Paste any correspondence from your broker or exchange below. Our AI identifies psychological manipulation and structural red flags instantly.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-lg border border-slate-200 shadow-lg overflow-hidden">
+                    <div class="p-6 md:p-10">
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-3">Input Target Correspondence</label>
+                        <textarea id="aiAnalyzeInput" rows="5" class="form-input w-full px-5 py-4 rounded bg-slate-50 text-slate-700 resize-y mb-6 font-mono text-sm" placeholder="e.g., 'Dear VIP, to release your frozen $50,000 balance, you must submit a 15% verification channel fee to the following network address within 24 hours...'"></textarea>
+                        
+                        <button id="aiAnalyzeBtn" class="w-full md:w-auto px-8 py-3.5 bg-navy-900 text-white rounded-sm font-bold uppercase tracking-widest text-sm hover:bg-navy-800 transition-all flex items-center justify-center gap-3 shadow-md mx-auto">
+                            <span class="text-gold-400 text-lg leading-none">&#10022;</span>
+                            <span>Execute Threat Analysis</span>
+                        </button>
+                    </div>
+                    
+                    <div id="aiAnalyzeResultArea" class="hidden border-t border-slate-100 bg-slate-50 p-6 md:p-10">
+                        <h4 class="text-sm font-bold text-navy-900 uppercase tracking-widest mb-6 flex items-center gap-3">
+                            <span class="w-2 h-2 bg-gold-500 rounded-full animate-pulse"></span>
+                            Analysis Report
+                        </h4>
+                        <div id="aiAnalyzeContent" class="text-slate-700 text-sm leading-relaxed ai-content bg-white p-6 border border-slate-200 rounded-sm shadow-inner">
+                            <!-- AI content injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Query Section -->
+        <section id="query" class="py-24 bg-navy-900 relative">
+            <div class="absolute inset-0 bg-pattern opacity-5" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                
+                <div id="formContainer" class="bg-white rounded-lg shadow-2xl overflow-hidden transition-all duration-500 border border-slate-200">
+                    <div class="p-8 md:p-12 text-center bg-white border-b border-slate-100 relative">
+                        <span class="text-gold-500 text-xs font-bold tracking-widest uppercase mb-2 block">Confidential Intake</span>
+                        <h2 class="text-3xl md:text-4xl mb-4 text-navy-900">Initiate Case File</h2>
+                        <p class="text-slate-600 font-light text-sm max-w-xl mx-auto">Provide core details for preliminary assessment. Strict NDA protocols apply to all submissions.</p>
+                    </div>
+                    
+                    <form id="recoveryForm" class="p-8 md:p-12 space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Legal First Name</label>
+                                <input type="text" id="qFirstName" required class="form-input w-full px-4 py-3 rounded-sm text-sm" placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Legal Last Name</label>
+                                <input type="text" required class="form-input w-full px-4 py-3 rounded-sm text-sm" placeholder="Doe">
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Secure Email Address</label>
+                                <input type="email" id="qEmail" required class="form-input w-full px-4 py-3 rounded-sm text-sm" placeholder="secure@domain.com">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Asset Class</label>
+                                <select required class="form-input w-full px-4 py-3 rounded-sm text-sm text-slate-700">
+                                    <option value="" disabled selected>Select Primary Market</option>
+                                    <option>Cryptocurrency / Digital Assets</option>
+                                    <option>Foreign Exchange (Forex)</option>
+                                    <option>Equities / Stocks</option>
+                                    <option>Other / Complex Derivates</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Estimated Vested Amount (USD)</label>
+                            <input type="number" id="qAmount" required class="form-input w-full px-4 py-3 rounded-sm text-sm" placeholder="e.g. 150000" min="5000">
+                        </div>
+
+                        <!-- AI Case Structuring -->
+                        <div class="relative bg-slate-50 p-6 rounded border border-slate-200">
+                            <div class="flex justify-between items-end mb-4">
+                                <label class="block text-xs font-bold text-navy-900 uppercase tracking-widest">Incident Summary</label>
+                                <button type="button" id="aiStructureBtn" class="text-xs font-bold uppercase tracking-widest text-gold-600 hover:text-gold-700 bg-white border border-gold-300 px-3 py-1.5 rounded-sm transition-colors flex items-center gap-2 shadow-sm">
+                                    <span class="text-sm leading-none">&#10022;</span> Structure Report
+                                </button>
+                            </div>
+                            <textarea id="caseSummaryTextarea" required rows="5" class="form-input w-full px-4 py-3 rounded-sm text-sm resize-y font-mono" placeholder="Briefly detail the timeline of events. Use the 'Structure Report' AI to automatically organize your narrative into a forensic format..."></textarea>
+                            
+                            <div id="aiStructureOverlay" class="absolute inset-0 bg-white/90 backdrop-blur-sm z-10 hidden flex-col items-center justify-center rounded border border-gold-300">
+                                <div class="text-gold-600 font-bold uppercase tracking-widest text-sm flex items-center gap-3">
+                                    <div class="w-4 h-4 border-2 border-gold-600 border-t-transparent rounded-full animate-spin"></div>
+                                    <span>Synthesizing Case Data<span class="loading-dots"></span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 bg-gradient-navy text-white rounded-sm font-bold text-sm uppercase tracking-widest hover:shadow-lg hover:shadow-navy-900/30 transition-all flex justify-center items-center gap-3 mt-4 border border-navy-800">
+                            Submit to Intelligence Unit <span class="text-gold-400 text-lg leading-none">&#8594;</span>
+                        </button>
+                        <p class="text-[10px] text-center text-slate-400 mt-4 uppercase tracking-widest">Execution implies agreement to preliminary assessment terms. Zero upfront obligation.</p>
+                    </form>
+                </div>
+
+                <!-- Query Success (Acts as simulated email trigger) -->
+                <div id="successMessage" class="hidden bg-white rounded-lg shadow-2xl border-t-4 border-emerald-700 p-8 md:p-16 text-center transform scale-95 opacity-0 transition-all duration-500">
+                    <div class="w-20 h-20 bg-emerald-50 border border-emerald-200 rounded-full flex items-center justify-center mx-auto mb-8">
+                        <span class="text-4xl text-emerald-700">&#10003;</span>
+                    </div>
+                    <h2 class="text-3xl font-serif text-navy-900 mb-4">Secure Transmission Complete</h2>
+                    <p class="text-slate-600 font-light mb-8 max-w-lg mx-auto text-sm leading-relaxed">
+                        An automated email has been dispatched to <strong id="displayEmail" class="text-navy-900 font-semibold">your inbox</strong>. Our analysts are generating your secure portal access.
+                    </p>
+                    
+                    <div class="bg-slate-50 border border-slate-200 rounded p-6 inline-block mx-auto mb-10 shadow-inner">
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Your Unique Case ID</p>
+                        <p id="generatedCaseId" class="text-3xl font-mono font-bold text-navy-900 tracking-wider">AGS-000000</p>
+                        <p class="text-[10px] text-slate-400 mt-2 uppercase tracking-wide">Save this ID. It is required to access the client portal.</p>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <button onclick="showSection('portalSection')" class="px-8 py-3.5 bg-navy-900 text-white rounded-sm font-bold text-sm tracking-widest uppercase hover:bg-navy-800 transition-all shadow-md">
+                            Access Client Portal
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- CLIENT PORTAL SECTION (Hidden by default) -->
+    <section id="portalSection" class="hidden pt-32 pb-24 min-h-screen bg-[#FAFAFA] flex-col items-center">
+        <div class="max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex items-center justify-between mb-8 border-b border-slate-200 pb-4">
+                <h2 class="text-3xl font-serif text-navy-900 flex items-center gap-3">
+                    <span class="text-gold-500">&#128274;</span> Secure Client Portal
+                </h2>
+                <button onclick="showSection('mainContent')" class="text-xs font-bold text-slate-500 uppercase tracking-widest hover:text-navy-900 transition-colors">
+                    &#8592; Exit Portal
+                </button>
+            </div>
+
+            <!-- Portal State 0: Login / Tracking Search -->
+            <div id="portalLogin" class="bg-white rounded-lg border border-slate-200 shadow-xl p-8 md:p-12 max-w-xl mx-auto fade-in">
+                <div class="text-center mb-8">
+                    <p class="text-sm text-slate-600 font-light">Enter the Unique Case ID sent to your email to track progress or submit documentation.</p>
+                </div>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Case ID</label>
+                        <input type="text" id="loginCaseId" class="form-input w-full px-4 py-3 rounded-sm text-center font-mono text-lg tracking-widest uppercase" placeholder="AGS-XXXXXX">
+                    </div>
+                    
+                    <!-- Premium Captcha Simulation -->
+                    <div class="bg-slate-50 p-4 rounded border border-slate-200 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <span class="text-xl text-slate-400">&#129488;</span>
+                            <div>
+                                <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Human Verification</p>
+                                <p class="text-sm font-semibold text-navy-900" id="captchaQuestion">What is 5 + 3?</p>
+                            </div>
+                        </div>
+                        <input type="number" id="captchaAnswer" class="form-input w-20 px-3 py-2 text-center text-sm rounded-sm" placeholder="=">
+                    </div>
+
+                    <button onclick="handlePortalLogin()" class="w-full py-3.5 bg-navy-900 text-gold-400 rounded-sm font-bold uppercase tracking-widest text-sm hover:bg-navy-800 transition-all shadow border border-navy-800">
+                        Authenticate Status
+                    </button>
+                    <p id="loginError" class="text-xs text-red-600 text-center hidden mt-2 font-semibold"></p>
+                </div>
+            </div>
+
+            <!-- Portal State 1: KYC & Doc Upload (Amazon Style) -->
+            <div id="portalUpload" class="hidden bg-white rounded-lg border border-slate-200 shadow-xl overflow-hidden fade-in">
+                <div class="bg-navy-900 p-6 flex justify-between items-center text-white">
+                    <div>
+                        <p class="text-xs font-bold text-gold-500 uppercase tracking-widest mb-1">Action Required</p>
+                        <h3 class="text-xl font-serif">Upload Evidence & KYC</h3>
+                    </div>
+                    <span class="text-sm font-mono tracking-wider opacity-70 portal-display-id">AGS-XXXXXX</span>
+                </div>
+                
+                <div class="p-8 md:p-12">
+                    <p class="text-sm text-slate-600 mb-8 font-light">To proceed to the approval stage and generate your fee structure, our legal team requires identity verification and proof of transactions. Ensure all images are legible.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                        <!-- ID Upload -->
+                        <div>
+                            <label class="block text-xs font-bold text-navy-900 uppercase tracking-widest mb-3 flex items-center gap-2"><span class="text-lg">&#128179;</span> National ID / Passport</label>
+                            <div class="file-upload-zone rounded-lg p-8 text-center" onclick="simulateFileSelect(this)">
+                                <span class="text-3xl text-slate-300 mb-3 block">&#8681;</span>
+                                <p class="text-sm font-semibold text-navy-900 mb-1">Click to browse</p>
+                                <p class="text-xs text-slate-400">PDF, JPG, PNG (Max 5MB)</p>
+                                <p class="file-name text-xs text-emerald-600 font-bold mt-3 hidden">document_id.pdf</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Bank Statements -->
+                        <div>
+                            <label class="block text-xs font-bold text-navy-900 uppercase tracking-widest mb-3 flex items-center gap-2"><span class="text-lg">&#128203;</span> Bank / Crypto Statements</label>
+                            <div class="file-upload-zone rounded-lg p-8 text-center" onclick="simulateFileSelect(this)">
+                                <span class="text-3xl text-slate-300 mb-3 block">&#8681;</span>
+                                <p class="text-sm font-semibold text-navy-900 mb-1">Click to browse</p>
+                                <p class="text-xs text-slate-400">PDF, CSV (Max 10MB)</p>
+                                <p class="file-name text-xs text-emerald-600 font-bold mt-3 hidden">statement_q1.pdf</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <label class="block text-xs font-bold text-navy-900 uppercase tracking-widest mb-3 flex items-center gap-2"><span class="text-lg">&#128187;</span> Fraudulent Entity URL(s)</label>
+                        <input type="text" class="form-input w-full px-4 py-3 rounded-sm text-sm font-mono bg-slate-50" placeholder="https://www.scam-broker.com">
+                    </div>
+
+                    <button onclick="handleFileUploadSubmit()" class="w-full md:w-auto px-10 py-4 bg-navy-900 text-white rounded-sm font-bold uppercase tracking-widest text-sm hover:bg-navy-800 transition-all mx-auto block shadow-lg">
+                        Submit Documentation to Vault
+                    </button>
+                </div>
+            </div>
+
+            <!-- Portal State 2: Uploading Animation (Canvas) -->
+            <div id="portalLoading" class="hidden text-center py-24 fade-in">
+                <h3 class="text-2xl font-serif text-navy-900 mb-4">Encrypting & Verifying File Integrity</h3>
+                <p class="text-sm text-slate-500 uppercase tracking-widest font-bold mb-12">Establishing Secure Legal Vault</p>
+                
+                <canvas id="encryptionCanvas" width="300" height="300" class="mx-auto rounded-full shadow-[0_0_40px_rgba(11,17,33,0.1)] border-4 border-white"></canvas>
+            </div>
+
+            <!-- Portal State 3: Approved Dashboard & Fee Tracker -->
+            <div id="portalDashboard" class="hidden fade-in space-y-8">
+                <!-- Status Header -->
+                <div class="bg-white rounded-lg border border-slate-200 shadow-sm p-6 md:p-8 flex flex-col md:flex-row justify-between items-center gap-6">
+                    <div class="flex items-center gap-5">
+                        <div class="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 text-2xl shadow-inner">&#10003;</div>
+                        <div>
+                            <div class="flex items-center gap-3 mb-1">
+                                <h3 class="text-2xl font-serif text-navy-900">Case Approved</h3>
+                                <span class="px-2 py-0.5 bg-navy-900 text-gold-400 text-[10px] uppercase tracking-widest font-bold rounded-sm">Active</span>
+                            </div>
+                            <p class="text-sm text-slate-500 font-light">ID: <span class="font-mono font-bold text-slate-700 portal-display-id">AGS-XXXXXX</span> | Submitted Docs Verified</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Target Capital Return</p>
+                        <p class="text-3xl font-serif text-emerald-700" id="dashTargetAmount">$150,000</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Amazon Style Timeline -->
+                    <div class="lg:col-span-2 bg-white rounded-lg border border-slate-200 shadow-sm p-8">
+                        <h4 class="text-sm font-bold text-navy-900 uppercase tracking-widest mb-10 border-b border-slate-100 pb-4">Recovery Trajectory</h4>
+                        
+                        <div class="relative pl-8 md:pl-0 md:pt-12">
+                            <!-- Desktop Line -->
+                            <div class="hidden md:block timeline-line"><div class="timeline-line-fill" style="width: 33%;"></div></div>
+                            <!-- Mobile Line -->
+                            <div class="md:hidden absolute top-0 left-3 bottom-0 w-0.5 bg-slate-200"><div class="absolute top-0 left-0 w-full bg-gold-500 transition-all" style="height: 33%;"></div></div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4 relative z-10">
+                                <!-- Stage 1 -->
+                                <div class="relative flex md:flex-col items-start md:items-center text-left md:text-center group">
+                                    <div class="absolute -left-8 md:static md:mb-4 w-6 h-6 rounded-full bg-gold-500 border-4 border-white shadow flex-shrink-0"></div>
+                                    <div>
+                                        <p class="text-xs font-bold text-gold-600 uppercase tracking-widest mb-1">Stage 1</p>
+                                        <h5 class="text-base font-serif text-navy-900 mb-2">Forensic Mapping</h5>
+                                        <p class="text-xs text-slate-500 font-light leading-relaxed">Tracing asset flow via blockchain/corporate ledgers. Establishing legal pressure points.</p>
+                                    </div>
+                                </div>
+                                <!-- Stage 2 -->
+                                <div class="relative flex md:flex-col items-start md:items-center text-left md:text-center opacity-50 transition-opacity hover:opacity-100">
+                                    <div class="absolute -left-8 md:static md:mb-4 w-6 h-6 rounded-full bg-slate-200 border-4 border-white shadow flex-shrink-0"></div>
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Stage 2</p>
+                                        <h5 class="text-base font-serif text-navy-900 mb-2">Notice & Negotiation</h5>
+                                        <p class="text-xs text-slate-500 font-light leading-relaxed">Filing formal demands with unregulated entities. Engaging financial regulators.</p>
+                                    </div>
+                                </div>
+                                <!-- Stage 3 -->
+                                <div class="relative flex md:flex-col items-start md:items-center text-left md:text-center opacity-50 transition-opacity hover:opacity-100">
+                                    <div class="absolute -left-8 md:static md:mb-4 w-6 h-6 rounded-full bg-slate-200 border-4 border-white shadow flex-shrink-0"></div>
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Stage 3</p>
+                                        <h5 class="text-base font-serif text-navy-900 mb-2">Asset Liquidation</h5>
+                                        <p class="text-xs text-slate-500 font-light leading-relaxed">Securing seized funds and transferring recovered capital back to client custody.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fee Structure Breakdown -->
+                    <div class="bg-navy-900 rounded-lg shadow-xl border border-navy-800 p-8 text-white relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-4 opacity-10 text-6xl">&#128176;</div>
+                        <h4 class="text-sm font-bold text-gold-400 uppercase tracking-widest mb-6 border-b border-navy-700 pb-4">Aegis Fee Structure</h4>
+                        
+                        <div class="space-y-4 mb-8">
+                            <div class="flex justify-between items-end border-b border-navy-800 pb-2">
+                                <span class="text-sm text-slate-400 font-light">Total Aegis Fee (10%)</span>
+                                <span class="text-lg font-mono font-bold" id="dashTotalFee">$15,000</span>
+                            </div>
+                            
+                            <div class="bg-navy-800/50 p-4 rounded border border-gold-500/30 shadow-[0_0_15px_rgba(197,160,89,0.1)] relative">
+                                <div class="absolute -left-1 top-1/2 -translate-y-1/2 w-2 h-8 bg-gold-500 rounded-r"></div>
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-xs font-bold text-gold-400 uppercase tracking-wider">Due Now (0.5% Retainer)</span>
+                                    <span class="text-xl font-mono font-bold text-white" id="dashRetainer">$750</span>
+                                </div>
+                                <p class="text-[10px] text-slate-400 font-light">Activates legal team & Stage 1 mapping</p>
+                            </div>
+
+                            <div class="pl-4 border-l border-navy-700 space-y-3 mt-4">
+                                <p class="text-xs text-slate-500 uppercase tracking-widest font-bold mb-2">Remaining Post-Recovery</p>
+                                <div class="flex justify-between text-sm text-slate-400">
+                                    <span>Milestone 1 (3.16%)</span>
+                                    <span class="font-mono" id="dashM1">$4,750</span>
+                                </div>
+                                <div class="flex justify-between text-sm text-slate-400">
+                                    <span>Milestone 2 (3.16%)</span>
+                                    <span class="font-mono" id="dashM2">$4,750</span>
+                                </div>
+                                <div class="flex justify-between text-sm text-slate-400">
+                                    <span>Milestone 3 (3.16%)</span>
+                                    <span class="font-mono" id="dashM3">$4,750</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="w-full py-3.5 bg-gold-500 text-navy-950 rounded-sm font-bold uppercase tracking-widest text-sm hover:bg-gold-400 transition-all shadow-[0_0_15px_rgba(197,160,89,0.3)]">
+                            Process Retainer Securely
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ✨ AI Intelligence Suite -->
+                <div class="mt-8">
+                    <h3 class="text-xl font-serif text-navy-900 flex items-center gap-3 mb-6 border-b border-slate-200 pb-3">
+                        <span class="text-gold-500">&#10022;</span> Intelligence & Strategy Suite
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Tool 1: Legal Strategy Engine -->
+                        <div class="bg-white rounded-lg border border-slate-200 shadow-sm p-6 flex flex-col">
+                            <h4 class="text-sm font-bold text-navy-900 uppercase tracking-widest mb-2 flex items-center gap-2">
+                                Demand Drafter
+                            </h4>
+                            <p class="text-[10px] text-slate-500 mb-4 flex-grow">AI-Powered Legal Drafting based on your case details.</p>
+                            
+                            <button id="generateDemandBtn" class="w-full py-2.5 bg-navy-900 text-white rounded-sm font-bold text-xs uppercase tracking-widest hover:bg-navy-800 transition-all shadow-md flex justify-center items-center gap-2 mb-4">
+                                ✨ Draft Notice
+                            </button>
+                            
+                            <div id="demandLetterArea" class="hidden flex-col flex-grow">
+                                <div class="bg-slate-50 border border-slate-200 rounded-sm p-4 text-xs text-slate-700 font-serif leading-relaxed h-[200px] overflow-y-auto ai-content mb-3 shadow-inner" id="demandLetterContent"></div>
+                                <button onclick="copyDemandLetter()" class="py-2 text-[10px] font-bold text-navy-900 border border-navy-900 rounded-sm hover:bg-navy-50 transition-colors uppercase tracking-widest">Copy Text</button>
+                            </div>
+                            <div id="demandLetterLoading" class="hidden flex-col items-center justify-center py-8 flex-grow">
+                                <div class="w-6 h-6 border-2 border-gold-600 border-t-transparent rounded-full animate-spin mb-3"></div>
+                                <p class="text-[10px] font-bold text-navy-900 uppercase tracking-widest">Drafting<span class="loading-dots"></span></p>
+                            </div>
+                        </div>
+
+                        <!-- Tool 2: ✨ Contract / T&C Scanner -->
+                        <div class="bg-white rounded-lg border border-slate-200 shadow-sm p-6 flex flex-col">
+                            <h4 class="text-sm font-bold text-navy-900 uppercase tracking-widest mb-2">
+                                T&C Scanner
+                            </h4>
+                            <p class="text-[10px] text-slate-500 mb-4">Paste broker terms to detect illegal or predatory clauses.</p>
+                            
+                            <div id="scannerInputArea" class="flex flex-col flex-grow">
+                                <textarea id="tcScannerInput" class="form-input w-full p-3 rounded-sm text-xs h-[100px] resize-none mb-3 font-mono" placeholder="Paste Terms & Conditions here..."></textarea>
+                                <button id="tcScannerBtn" class="w-full py-2.5 bg-navy-900 text-gold-400 rounded-sm font-bold text-xs uppercase tracking-widest hover:bg-navy-800 transition-all shadow-md flex justify-center items-center gap-2 mt-auto">
+                                    ✨ Scan Clauses
+                                </button>
+                            </div>
+
+                            <div id="tcScannerResultArea" class="hidden flex-col flex-grow">
+                                <div class="bg-slate-50 border border-red-200 rounded-sm p-4 text-xs text-slate-700 leading-relaxed h-[150px] overflow-y-auto ai-content mb-3 shadow-inner" id="tcScannerContent"></div>
+                                <button onclick="resetScanner()" class="py-2 text-[10px] font-bold text-slate-500 border border-slate-300 rounded-sm hover:bg-slate-50 transition-colors uppercase tracking-widest mt-auto">Scan Another</button>
+                            </div>
+                            
+                            <div id="tcScannerLoading" class="hidden flex-col items-center justify-center py-8 flex-grow">
+                                <div class="w-6 h-6 border-2 border-gold-600 border-t-transparent rounded-full animate-spin mb-3"></div>
+                                <p class="text-[10px] font-bold text-navy-900 uppercase tracking-widest">Scanning<span class="loading-dots"></span></p>
+                            </div>
+                        </div>
+
+                        <!-- Tool 3: ✨ Forensic Investigator Chat -->
+                        <div class="bg-white rounded-lg border border-slate-200 shadow-sm p-6 flex flex-col">
+                            <h4 class="text-sm font-bold text-navy-900 uppercase tracking-widest mb-2">
+                                Intake AI
+                            </h4>
+                            <p class="text-[10px] text-slate-500 mb-4">Chat with our AI to build your evidentiary profile.</p>
+                            
+                            <div class="bg-slate-50 border border-slate-200 rounded-sm p-4 h-[200px] overflow-y-auto mb-3 flex flex-col gap-3 shadow-inner ai-content" id="chatMessagesArea">
+                                <!-- Messages injected here -->
+                            </div>
+                            
+                            <div class="flex gap-2 mt-auto">
+                                <input type="text" id="chatInput" class="form-input flex-grow px-3 py-2 rounded-sm text-xs" placeholder="Type your answer...">
+                                <button id="chatSendBtn" class="px-4 py-2 bg-navy-900 text-white rounded-sm font-bold text-xs uppercase hover:bg-navy-800 transition-all shadow-md">
+                                    ✨ Send
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-slate-400 py-12 border-t border-navy-900 text-center md:text-left font-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <div class="flex items-center justify-center md:justify-start gap-2 mb-4">
+                    <div class="w-6 h-6 bg-gold-500 text-navy-950 rounded-sm flex items-center justify-center font-serif font-bold text-sm">&#119964;</div>
+                    <span class="font-serif font-bold text-xl text-white">Aegis Recovery</span>
+                </div>
+                <p class="text-sm text-slate-500">Dedicated to the reclamation of global digital and equity assets. Empowering the defrauded investor.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-widest">Global Operations</h4>
+                <p class="text-sm leading-relaxed text-slate-500">
+                    One Canada Square<br>
+                    Canary Wharf, London E14 5AB<br>
+                    United Kingdom
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-widest">Legal & Compliance</h4>
+                <ul class="space-y-2 text-sm text-slate-500">
+                    <li>Fully Audited Forensics</li>
+                    <li>Strict 10% Fee Protocol</li>
+                    <li>Secure Cryptographic Tracing</li>
+                    <li>Non-Disclosure Default</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-navy-900 text-xs text-center flex flex-col md:flex-row justify-between items-center text-slate-600">
+            <span>&copy; 2026 Aegis Financial Recovery. All rights reserved.</span>
+            <span class="mt-4 md:mt-0 flex items-center gap-2">Enhanced Intelligence <span class="text-gold-500">&#10022;</span></span>
+        </div>
+    </footer>
+
+    <script>
+        // --- DATA & STATE --- //
+        let userCaseData = {
+            id: null,
+            firstName: '',
+            email: '',
+            amount: 100000,
+            summary: ''
+        };
+        let expectedCaptchaAns = 0;
+
+        // --- SECTION NAVIGATION LOGIC --- //
+        function showSection(sectionId) {
+            document.getElementById('mainContent').classList.add('hidden');
+            document.getElementById('portalSection').classList.add('hidden');
+            window.scrollTo(0, 0);
+
+            if (sectionId === 'mainContent') {
+                document.getElementById('mainContent').classList.remove('hidden');
+            } else if (sectionId === 'portalSection') {
+                document.getElementById('portalSection').classList.remove('hidden');
+                document.getElementById('portalSection').classList.add('flex');
+                resetPortal();
+            }
+        }
+
+        // --- FEE CALCULATOR LOGIC --- //
+        const slider = document.getElementById('investmentSlider');
+        const displayVal = document.getElementById('sliderValueDisplay');
+        const feeDisplay = document.getElementById('feeDisplay');
+        const returnDisplay = document.getElementById('returnDisplay');
+
+        const formatCurrency = (value) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
+
+        const updateCalculator = () => {
+            const val = parseInt(slider.value);
+            displayVal.textContent = formatCurrency(val);
+            const fee = val * 0.10;
+            feeDisplay.textContent = formatCurrency(fee);
+            returnDisplay.textContent = formatCurrency(val - fee);
+        };
+        slider.addEventListener('input', updateCalculator);
+        updateCalculator();
+
+        // --- CHART JS (Track Record) --- //
+        const ctx = document.getElementById('recoveryChart').getContext('2d');
+        const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+        gradient.addColorStop(0, 'rgba(197, 160, 89, 0.9)'); // Gold Main
+        gradient.addColorStop(1, 'rgba(197, 160, 89, 0.1)'); 
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5 (Present)'],
+                datasets: [{
+                    label: 'Recovery Success Rate (%)',
+                    data: [72.5, 78.1, 84.4, 88.2, 87.65],
+                    backgroundColor: gradient,
+                    borderColor: '#C5A059',
+                    borderWidth: 1,
+                    borderRadius: 2,
+                    hoverBackgroundColor: '#DFCA9B'
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#0B1121', titleFont: { family: 'Inter', size: 12 }, bodyFont: { family: 'Inter', size: 14, weight: 'bold' },
+                        padding: 12, displayColors: false, borderColor: '#C5A059', borderWidth: 1,
+                        callbacks: { label: function(context) { return context.parsed.y + '% Success'; } }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false, min: 50, max: 100,
+                        grid: { color: 'rgba(255, 255, 255, 0.05)', drawBorder: false },
+                        ticks: { color: 'rgba(255, 255, 255, 0.4)', font: { family: 'Inter', size: 10 }, callback: function(value) { return value + '%'; } }
+                    },
+                    x: {
+                        grid: { display: false, drawBorder: false },
+                        ticks: { color: 'rgba(255, 255, 255, 0.6)', font: { family: 'Inter', size: 11, weight: '500' } }
+                    }
+                },
+                animation: { duration: 2000, easing: 'easeOutQuart' }
+            }
+        });
+
+        // --- AI API INTEGRATION (Fraud Analyzer & Structuring) --- //
+        const apiKey = ""; 
+        const callGeminiAPI = async (contentOrPrompt, systemInstruction) => {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const contents = typeof contentOrPrompt === 'string' ? [{ parts: [{ text: contentOrPrompt }] }] : contentOrPrompt;
+            const payload = { contents, systemInstruction: { parts: [{ text: systemInstruction }] } };
+            
+            let retries = 5;
+            let delay = 1000;
+            
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    const data = await response.json();
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text || "No response generated.";
+                } catch (e) {
+                    if (i === retries - 1) {
+                        console.error("Gemini API failed after all retries.", e);
+                        throw e;
+                    }
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2; // Exponential backoff (1s, 2s, 4s, 8s, 16s)
+                }
+            }
+        };
+
+        const parseMarkdown = (text) => {
+            let html = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*(.*?)\*/g, '<em>$1</em>');
+            html = html.replace(/\n\n/g, '</p><p>').replace(/\n\* /g, '<br>• ').replace(/\n/g, '<br>');
+            return `<p>${html}</p>`;
+        };
+
+        // Feature 1: Fraud Analyzer
+        const analyzeBtn = document.getElementById('aiAnalyzeBtn');
+        const analyzeInput = document.getElementById('aiAnalyzeInput');
+        analyzeBtn.addEventListener('click', async () => {
+            const text = analyzeInput.value.trim();
+            if (!text) return alert("Please input correspondence to analyze.");
+            
+            analyzeBtn.disabled = true; analyzeBtn.innerHTML = `<span>Executing Analysis<span class="loading-dots"></span></span>`;
+            document.getElementById('aiAnalyzeResultArea').classList.add('hidden');
+
+            const sysInst = "You are a financial fraud detection expert. Analyze the message for scam indicators. Be concise, authoritative. Format with bold headers and bullets.";
+            try {
+                const result = await callGeminiAPI(`Analyze this message:\n"${text}"`, sysInst);
+                document.getElementById('aiAnalyzeContent').innerHTML = parseMarkdown(result);
+                document.getElementById('aiAnalyzeResultArea').classList.remove('hidden');
+            } catch (e) {
+                document.getElementById('aiAnalyzeContent').innerHTML = `<p class="text-red-600"><strong>System Error:</strong> Intelligence Engine unreachable. Try again.</p>`;
+                document.getElementById('aiAnalyzeResultArea').classList.remove('hidden');
+            } finally {
+                analyzeBtn.disabled = false; analyzeBtn.innerHTML = `<span class="text-gold-400 text-lg leading-none">&#10022;</span><span>Execute Threat Analysis</span>`;
+            }
+        });
+
+        // Feature 2: Structuring
+        const structureBtn = document.getElementById('aiStructureBtn');
+        const summaryTextarea = document.getElementById('caseSummaryTextarea');
+        const aiOverlay = document.getElementById('aiStructureOverlay');
+        structureBtn.addEventListener('click', async () => {
+            if (summaryTextarea.value.length < 20) return alert("Please provide more incident details.");
+            aiOverlay.classList.remove('hidden'); aiOverlay.classList.add('flex');
+            
+            const sysInst = "Rewrite user input into a professional 'Forensic Incident Report'. Use headers: **Fraud Type**, **Entity**, **Status**, **Summary**. Make it objective.";
+            try {
+                const result = await callGeminiAPI(`Format this:\n${summaryTextarea.value}`, sysInst);
+                summaryTextarea.value = result;
+            } catch (e) { alert("Tool unavailable. Original text retained."); }
+            finally { aiOverlay.classList.add('hidden'); aiOverlay.classList.remove('flex'); }
+        });
+
+        // Feature 3: Legal Demand Letter Generator
+        const generateDemandBtn = document.getElementById('generateDemandBtn');
+        const demandLetterArea = document.getElementById('demandLetterArea');
+        const demandLetterContent = document.getElementById('demandLetterContent');
+        const demandLetterLoading = document.getElementById('demandLetterLoading');
+
+        generateDemandBtn.addEventListener('click', async () => {
+            demandLetterArea.classList.add('hidden');
+            demandLetterLoading.classList.remove('hidden');
+            demandLetterLoading.classList.add('flex');
+            generateDemandBtn.disabled = true;
+
+            const sysInst = "You are an expert financial recovery lawyer. Draft a formal, highly professional legal demand letter addressed to the fraudulent exchange/broker based on the provided incident summary. Include standard legal threats regarding regulatory reporting (e.g., to the SEC, FCA, or local financial authorities). Leave placeholders like [Date], [Broker Name] for the user to fill. Format with standard markdown.";
+            const prompt = `Draft a demand letter for this case: ${userCaseData.summary || "Client was defrauded of investments and demands immediate return of capital."}`;
+
+            try {
+                const result = await callGeminiAPI(prompt, sysInst);
+                demandLetterContent.innerHTML = parseMarkdown(result);
+                demandLetterArea.classList.remove('hidden');
+            } catch (e) {
+                alert("Unable to generate the document at this time. Please try again later.");
+            } finally {
+                demandLetterLoading.classList.add('hidden');
+                demandLetterLoading.classList.remove('flex');
+                generateDemandBtn.disabled = false;
+            }
+        });
+
+        function copyDemandLetter() {
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = demandLetterContent.innerText;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempTextArea);
+            alert("Draft copied to clipboard!");
+        }
+
+        // Feature 4: T&C Scanner
+        const tcScannerBtn = document.getElementById('tcScannerBtn');
+        const tcScannerInput = document.getElementById('tcScannerInput');
+        const tcScannerResultArea = document.getElementById('tcScannerResultArea');
+        const tcScannerContent = document.getElementById('tcScannerContent');
+        const tcScannerLoading = document.getElementById('tcScannerLoading');
+        const scannerInputArea = document.getElementById('scannerInputArea');
+
+        tcScannerBtn.addEventListener('click', async () => {
+            const text = tcScannerInput.value.trim();
+            if(!text) return alert("Please paste the terms to scan.");
+            
+            scannerInputArea.classList.add('hidden');
+            tcScannerLoading.classList.remove('hidden');
+            tcScannerLoading.classList.add('flex');
+
+            const sysInst = "You are a legal auditor. Scan the following broker Terms & Conditions. Highlight any clauses that are highly predatory, illegal, or indicate a scam (e.g., hidden withdrawal taxes, frozen accounts without reason, guaranteed high returns). Use bullet points and brief explanations.";
+            
+            try {
+                const result = await callGeminiAPI(text, sysInst);
+                tcScannerContent.innerHTML = parseMarkdown(result);
+                tcScannerResultArea.classList.remove('hidden');
+                tcScannerResultArea.classList.add('flex');
+            } catch (e) {
+                alert("Scanner unavailable. Try again.");
+                scannerInputArea.classList.remove('hidden');
+            } finally {
+                tcScannerLoading.classList.add('hidden');
+                tcScannerLoading.classList.remove('flex');
+            }
+        });
+
+        function resetScanner() {
+            tcScannerResultArea.classList.add('hidden');
+            tcScannerResultArea.classList.remove('flex');
+            tcScannerInput.value = '';
+            scannerInputArea.classList.remove('hidden');
+        }
+
+        // Feature 5: AI Intake Chat
+        const chatMessagesArea = document.getElementById('chatMessagesArea');
+        const chatInput = document.getElementById('chatInput');
+        const chatSendBtn = document.getElementById('chatSendBtn');
+        let chatHistory = [];
+
+        function appendMessage(role, text) {
+            const msgDiv = document.createElement('div');
+            // Simplified styling to look like chat bubbles
+            msgDiv.className = `p-3 rounded-md text-xs max-w-[90%] shadow-sm ${role === 'user' ? 'bg-gold-100 text-navy-900 self-end ml-auto rounded-tr-none' : 'bg-white border border-slate-200 text-slate-700 self-start mr-auto rounded-tl-none'}`;
+            msgDiv.innerHTML = parseMarkdown(text);
+            chatMessagesArea.appendChild(msgDiv);
+            chatMessagesArea.scrollTop = chatMessagesArea.scrollHeight;
+        }
+
+        async function handleChat() {
+            const text = chatInput.value.trim();
+            if(!text) return;
+            
+            appendMessage('user', text);
+            chatHistory.push({ role: 'user', parts: [{ text }] });
+            chatInput.value = '';
+            chatSendBtn.disabled = true;
+            chatSendBtn.innerHTML = `...`;
+
+            const sysInst = `You are Aegis AI, a forensic intake investigator. The client (${userCaseData.firstName || 'Client'}) lost $${userCaseData.amount} in ${document.querySelector('select')?.value || 'an investment'}. Case summary: ${userCaseData.summary}. Your goal is to ask precisely ONE follow-up question at a time to extract concrete technical evidence (e.g., "What was the exact deposit wallet address?", "Which crypto exchange did you send from?", "Do you have the transaction hash?"). Do not overwhelm them. Be highly empathetic but focused on forensic evidence collection. Keep responses under 3 sentences.`;
+
+            try {
+                const result = await callGeminiAPI(chatHistory, sysInst);
+                chatHistory.push({ role: 'model', parts: [{ text: result }] });
+                appendMessage('model', result);
+            } catch (e) {
+                appendMessage('model', "*System error. Re-establishing connection...*");
+                chatHistory.pop(); // remove failed user msg
+                chatInput.value = text;
+            } finally {
+                chatSendBtn.disabled = false;
+                chatSendBtn.innerHTML = `✨ Send`;
+            }
+        }
+
+        chatSendBtn.addEventListener('click', handleChat);
+        chatInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') handleChat(); });
+        
+        // Trigger initial chat greeting
+        function initChat() {
+            if(chatHistory.length === 0) {
+                const greeting = `Hello ${userCaseData.firstName || ''}. I'm the Aegis Intake AI. I've reviewed your incident summary. To help our forensic team proceed faster, could you provide the exact website URL of the broker/platform you used?`;
+                chatHistory.push({ role: 'model', parts: [{ text: greeting }] });
+                appendMessage('model', greeting);
+            }
+        }
+
+        // --- QUERY FORM SUBMISSION (Generate Case ID) --- //
+        document.getElementById('recoveryForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Save data
+            userCaseData.firstName = document.getElementById('qFirstName').value;
+            userCaseData.email = document.getElementById('qEmail').value;
+            userCaseData.amount = parseFloat(document.getElementById('qAmount').value) || 100000;
+            userCaseData.summary = document.getElementById('caseSummaryTextarea').value; // Save case summary for drafting
+            // Generate ID
+            userCaseData.id = 'AGS-' + Math.floor(100000 + Math.random() * 900000);
+            
+            // Update UI
+            document.getElementById('formContainer').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('formContainer').classList.add('hidden');
+                
+                document.getElementById('displayEmail').textContent = userCaseData.email;
+                document.getElementById('generatedCaseId').textContent = userCaseData.id;
+                
+                const successMsg = document.getElementById('successMessage');
+                successMsg.classList.remove('hidden');
+                setTimeout(() => {
+                    successMsg.classList.remove('scale-95', 'opacity-0');
+                    successMsg.classList.add('scale-100', 'opacity-100');
+                }, 50);
+            }, 500);
+        });
+
+        // --- CLIENT PORTAL LOGIC --- //
+        function resetPortal() {
+            document.getElementById('portalLogin').classList.remove('hidden');
+            document.getElementById('portalUpload').classList.add('hidden');
+            document.getElementById('portalLoading').classList.add('hidden');
+            document.getElementById('portalDashboard').classList.add('hidden');
+            generateCaptcha();
+        }
+
+        function generateCaptcha() {
+            const num1 = Math.floor(Math.random() * 10) + 1;
+            const num2 = Math.floor(Math.random() * 10) + 1;
+            expectedCaptchaAns = num1 + num2;
+            document.getElementById('captchaQuestion').textContent = `What is ${num1} + ${num2}?`;
+            document.getElementById('captchaAnswer').value = '';
+            document.getElementById('loginError').classList.add('hidden');
+        }
+
+        function handlePortalLogin() {
+            const idInput = document.getElementById('loginCaseId').value.trim().toUpperCase();
+            const ansInput = parseInt(document.getElementById('captchaAnswer').value);
+            const err = document.getElementById('loginError');
+
+            if (ansInput !== expectedCaptchaAns) {
+                err.textContent = "Verification failed. Please solve the math problem.";
+                err.classList.remove('hidden');
+                generateCaptcha();
+                return;
+            }
+            if (!idInput.startsWith('AGS-') || idInput.length < 8) {
+                err.textContent = "Invalid Case ID Format. Expecting AGS-XXXXXX.";
+                err.classList.remove('hidden');
+                return;
+            }
+
+            // Accept login
+            document.querySelectorAll('.portal-display-id').forEach(el => el.textContent = idInput);
+            
+            // If they didn't come from form, setup default values
+            if(!userCaseData.id) userCaseData.amount = 100000;
+
+            document.getElementById('portalLogin').classList.add('hidden');
+            document.getElementById('portalUpload').classList.remove('hidden');
+        }
+
+        function simulateFileSelect(element) {
+            element.querySelector('span').textContent = '✓';
+            element.querySelector('span').classList.replace('text-slate-300', 'text-emerald-500');
+            element.classList.add('border-emerald-500');
+            element.querySelector('.file-name').classList.remove('hidden');
+        }
+
+        function handleFileUploadSubmit() {
+            document.getElementById('portalUpload').classList.add('hidden');
+            document.getElementById('portalLoading').classList.remove('hidden');
+            
+            startCanvasAnimation();
+
+            // Simulate server processing time
+            setTimeout(() => {
+                document.getElementById('portalLoading').classList.add('hidden');
+                populateDashboardData();
+                document.getElementById('portalDashboard').classList.remove('hidden');
+                initChat();
+            }, 3000);
+        }
+
+        // --- CANVAS ANIMATION (Security scan effect) --- //
+        function startCanvasAnimation() {
+            const cvs = document.getElementById('encryptionCanvas');
+            const c = cvs.getContext('2d');
+            let angle = 0;
+            let particles = Array.from({length: 40}, () => ({
+                r: Math.random() * 120 + 20, a: Math.random() * Math.PI * 2, s: Math.random() * 0.05 + 0.02
+            }));
+
+            function draw() {
+                if(document.getElementById('portalLoading').classList.contains('hidden')) return; // Stop if hidden
+                c.fillStyle = '#0B1121'; // Navy 900
+                c.fillRect(0, 0, cvs.width, cvs.height);
+
+                // Central shield/lock representation
+                c.beginPath(); c.arc(150, 150, 40, 0, Math.PI * 2);
+                c.fillStyle = '#C5A059'; c.fill();
+                c.fillStyle = '#0B1121'; c.font = "24px serif"; c.textAlign = "center"; c.textBaseline="middle";
+                c.fillText("🔒", 150, 150);
+
+                // Rotating scanner ring
+                c.beginPath(); c.arc(150, 150, 80, angle, angle + Math.PI);
+                c.lineWidth = 4; c.strokeStyle = 'rgba(197, 160, 89, 0.8)'; c.stroke();
+                
+                c.beginPath(); c.arc(150, 150, 100, -angle, -angle + Math.PI/2);
+                c.lineWidth = 2; c.strokeStyle = 'rgba(197, 160, 89, 0.4)'; c.stroke();
+
+                // Particles flowing in
+                c.fillStyle = '#fff';
+                particles.forEach(p => {
+                    p.a += p.s; p.r -= 0.5; if(p.r < 40) p.r = 140;
+                    c.beginPath(); c.arc(150 + Math.cos(p.a)*p.r, 150 + Math.sin(p.a)*p.r, 1.5, 0, Math.PI*2); c.fill();
+                });
+
+                angle += 0.05;
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        // --- DASHBOARD DATA POPULATION --- //
+        function populateDashboardData() {
+            const amt = userCaseData.amount;
+            const totalFee = amt * 0.10;
+            const retainer = totalFee * 0.05; // 0.5% of total amt = 5% of the 10% fee
+            const remainder = totalFee - retainer;
+            const milestone = remainder / 3;
+
+            document.getElementById('dashTargetAmount').textContent = formatCurrency(amt);
+            document.getElementById('dashTotalFee').textContent = formatCurrency(totalFee);
+            document.getElementById('dashRetainer').textContent = formatCurrency(retainer);
+            document.getElementById('dashM1').textContent = formatCurrency(milestone);
+            document.getElementById('dashM2').textContent = formatCurrency(milestone);
+            document.getElementById('dashM3').textContent = formatCurrency(milestone);
+        }
+
+    </script>
+</body>
+</html>
