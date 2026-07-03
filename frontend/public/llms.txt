@@ -1,0 +1,17 @@
+# Aegis Financial Recovery
+
+> Discreet, results-driven recovery of assets lost to investment fraud, crypto scams, forex and payment fraud. Contingency-based (no win, no fee) with regulated legal partners in 20+ jurisdictions.
+
+Aegis is a specialist asset-recovery firm founded in 2015. We combine forensic accounting, on-chain analytics, regulatory action and cross-border litigation to return funds to victims of financial crime. Every engagement is triaged by a senior analyst within 24 hours and handled under strict confidentiality.
+
+## Pages
+
+- [Home](/): Firm overview, services, track record and process.
+- [About](/about): History, mission, leadership team and values.
+- [Services](/services): Recovery, investigation and advisory disciplines.
+- [How It Works](/how-it-works): The four-phase recovery process.
+- [Pricing](/pricing): Contingency-based fees with an interactive calculator.
+- [Case Intake](/intake): Confidential, no-cost case submission form.
+- [Resources](/resources): Case studies, briefings and practitioner guides.
+- [FAQ](/faq): Answers on process, fees, timelines and confidentiality.
+- [Contact](/contact): Office locations and secure enquiry form.
